@@ -121,8 +121,8 @@ run_on_actor(actor, [==[
 
     local TweenService = game:GetService("TweenService")
 
-    -- put your picture's ID between the quotes (leave empty for no picture)
-    local IMAGE_ID = ""
+    -- your picture on GitHub
+    local IMAGE_URL = "https://raw.githubusercontent.com/gmalyuossif/Guest666/main/guest666.png"
 
     local frame = Instance.new("Frame")
     frame.Size = UDim2.fromOffset(120, 120)
@@ -161,14 +161,21 @@ run_on_actor(actor, [==[
     shade.Rotation = 45
     shade.Parent = body
 
-    if IMAGE_ID ~= "" then
+    local loaded, problem = pcall(function()
+        writefile("guest666.png", game:HttpGet(IMAGE_URL))
+
         local picture = Instance.new("ImageLabel")
         picture.Size = UDim2.fromScale(1, 1)
         picture.BackgroundTransparency = 1
-        picture.Image = "rbxthumb://type=Asset&id=" .. IMAGE_ID .. "&w=420&h=420"
+        picture.Image = getcustomasset("guest666.png")
         picture.Parent = frame
+
         glow.Visible = false
         body.Visible = false
+    end)
+
+    if not loaded then
+        warn("[auto fish] picture didn't load:", problem)
     end
 
     local function label(text, y, height, size, font)
@@ -186,8 +193,7 @@ run_on_actor(actor, [==[
         return item
     end
 
-    label("Guest666", 32, 32, 26, Enum.Font.Creepster)
-    local status = label("OFF", 66, 22, 18, Enum.Font.GothamBlack)
+    local status = label("OFF", 98, 22, 18, Enum.Font.GothamBlack)
 
     local button = Instance.new("TextButton")
     button.Size = UDim2.fromScale(1, 1)
